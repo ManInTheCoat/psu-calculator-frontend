@@ -116,7 +116,7 @@
 							"left": 20,
 							"top": 20,
 							"width": 180,
-							"height": 345,
+							"height": 355,
 							"nameCompartment": {
 								"$ref": "AAAAAAGaPR39IK2WWnY="
 							}
@@ -217,7 +217,7 @@
 							"left": 225,
 							"top": 20,
 							"width": 515,
-							"height": 345,
+							"height": 355,
 							"nameCompartment": {
 								"$ref": "AAAAAAGaehusFuFrclY="
 							}
@@ -316,9 +316,9 @@
 							"parentStyle": false,
 							"containerChangeable": true,
 							"left": 20,
-							"top": 385,
+							"top": 390,
 							"width": 720,
-							"height": 85,
+							"height": 80,
 							"nameCompartment": {
 								"$ref": "AAAAAAGaU0TL+niwd4w="
 							}
