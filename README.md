@@ -53,7 +53,7 @@ npm run dev
 | `api.powerComponents.getPowerComponentDraft()` | `GET /api/power_components/draft` | thunk `getDraft` |
 | `api.powerComponents.createPowerComponent({ title, image, video })` | `POST /api/power_components` (multipart) | thunk `createDraft` |
 | `api.powerComponents.publishPowerComponent(id, { description, power_watt, weight_gram })` | `PUT /api/power_components/{id}/publish` | thunk `publishDraft` |
-| `api.powerComponents.deletePowerComponent(id)` | `DELETE /api/power_components/{id}` | thunk-и `deletePowerComponent`, `deleteFeedItem`, `deleteDraft` |
+| `api.powerComponents.deletePowerComponent(id)` | `DELETE /api/power_components/{id}` | thunk-и `deletePowerComponent`, `deleteFeedItem` |
 | `api.powerComponents.likePowerComponent(id, { like })` | `POST /api/power_components/{id}/like` | thunk `toggleFeedLike` |
 
 Экземпляр клиента создаётся в `src/api/index.ts` с пустым `baseURL`: адреса в Swagger уже начинаются с `/api`.
@@ -69,7 +69,7 @@ npm run dev
 | `user` | `id`, `login`, `isAuthenticated` | `setUser` (после входа), `resetUser` (после выхода) | - |
 | `powerComponents` | `maxPower` - ползунок, `appliedMaxPower` - применённый фильтр, `items`, `loading`, `deletingId`, `fromMock`, `error` | `setMaxPower`, `applyMaxPowerFilter` | `getPowerComponentsList`, `deletePowerComponent` |
 | `feed` | `item`, `loading`, `actionLoading`, `notFound`, `fromMock`, `error` | - | `getFeedItem`, `toggleFeedLike`, `deleteFeedItem` |
-| `draft` | `draft`, `loaded`, `loading`, `publishedId`, `error` | `clearPublishedId` | `getDraft`, `createDraft`, `publishDraft`, `deleteDraft` |
+| `draft` | `draft`, `loaded`, `loading`, `publishedId`, `error` | `clearPublishedId` | `getDraft`, `createDraft`, `publishDraft` |
 
 - Действие `resetUser` обрабатывают и другие слайсы: при выходе сбрасывается фильтр плитки, черновик и признаки `is_liked` / `is_mine` в ленте.
 - Mock-коллекция подставляется внутри thunk-ов `getPowerComponentsList` и `getFeedItem`, только если пользователь - гость и бэкенд недоступен (нет ответа или прокси Vite ответил 500 без тела `{"detail": ...}`).
@@ -122,12 +122,12 @@ npm run dev
 
 ### Добавление - `/power_components/draft`
 
-Доступно после входа, гостю выводится сообщение и кнопка «Войти». Сверху блок фото и видео, ниже - текст и поля по теме.
+Доступно после входа, гостю выводится сообщение и кнопка «Войти». Сверху блок фото и видео (друг под другом на всю ширину, в исходных пропорциях), ниже - текст и поля по теме. Удаление черновика на странице не предусмотрено (по ТЗ только «Далее» и «Опубликовать»).
 
 | Состояние | Элементы | Запрос |
 |---|---|---|
 | Черновика нет | Фото, видео (выбор файлов с предпросмотром), название, кнопка «Далее» | `POST /api/power_components` (multipart/form-data) - создаётся черновик, файлы сохраняются в MinIO |
-| Черновик есть | Фото, видео и название черновика; краткое описание, мощность (1-500 Вт), вес (1-100000 г), кнопки «Опубликовать» и «Удалить черновик» | `PUT /api/power_components/{id}/publish`, затем переход в ленту на опубликованный компонент; `DELETE /api/power_components/{id}` |
+| Черновик есть | Фото, видео и название черновика; краткое описание, мощность (1-500 Вт), вес (1-100000 г), кнопка «Опубликовать» | `PUT /api/power_components/{id}/publish`, затем переход в ленту на опубликованный компонент |
 
 При открытии страницы выполняется `GET /api/power_components/draft` (404 - черновика нет).
 
