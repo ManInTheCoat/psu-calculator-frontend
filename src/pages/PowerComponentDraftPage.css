@@ -19,24 +19,29 @@
   margin-bottom: 10px;
 }
 
+/* Фото и видео друг под другом по всей ширине блока, по центру,
+   в исходных пропорциях файла (без серых полей) */
 .draft__media {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin-bottom: 12px;
+}
+
+.draft__mediaItem {
+  margin: 0;
+  text-align: center;
 }
 
 .draft__image,
 .draft__video {
+  display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
+  max-height: 360px;
+  margin: 4px auto 0;
+  object-fit: contain;
   background: var(--bg);
   border-radius: 8px;
-}
-
-.draft__image {
-  object-fit: contain;
 }
 
 .draft__title {

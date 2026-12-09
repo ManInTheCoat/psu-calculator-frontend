@@ -88,25 +88,6 @@ export const publishDraft = createAppAsyncThunk<PowerComponentDraft, PowerCompon
   },
 );
 
-// DELETE /api/power_components/{id} - удаление черновика
-export const deleteDraft = createAppAsyncThunk<number, void>(
-  "draft/deleteDraft",
-  async (_, { getState, rejectWithValue }) => {
-    const { draft } = getState().draft;
-    if (!draft) return rejectWithValue({ message: "Черновик не найден" });
-
-    try {
-      await api.powerComponents.deletePowerComponent(draft.id);
-      return draft.id;
-    } catch (error) {
-      return rejectWithValue({
-        message: getErrorMessage(error, "Не удалось удалить черновик"),
-        status: getErrorStatus(error),
-      });
-    }
-  },
-);
-
 const draftSlice = createSlice({
   name: "draft",
   initialState,
@@ -157,18 +138,6 @@ const draftSlice = createSlice({
       .addCase(publishDraft.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload?.message ?? "Не удалось опубликовать компонент";
-      })
-      .addCase(deleteDraft.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(deleteDraft.fulfilled, (state) => {
-        state.loading = false;
-        state.draft = null;
-      })
-      .addCase(deleteDraft.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload?.message ?? "Не удалось удалить черновик";
       })
       // Выход пользователя: черновик принадлежал ему, сбрасываем
       .addCase(resetUser, () => initialState);

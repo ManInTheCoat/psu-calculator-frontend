@@ -11,7 +11,6 @@ import { useAppDispatch, useAppSelector } from "../store";
 import {
   clearPublishedId,
   createDraft,
-  deleteDraft,
   getDraft,
   publishDraft,
 } from "../store/draftSlice";
@@ -103,16 +102,6 @@ const PowerComponentDraftPage: FC = () => {
     );
   };
 
-  const handleDeleteDraft = async () => {
-    if (!window.confirm("Удалить черновик?")) return;
-    const result = await dispatch(deleteDraft());
-    if (deleteDraft.fulfilled.match(result)) {
-      setDescription("");
-      setPowerWatt("");
-      setWeightGram("");
-    }
-  };
-
   if (!isAuthenticated) {
     return (
       <div className="pageMessage">
@@ -142,19 +131,25 @@ const PowerComponentDraftPage: FC = () => {
           <section className="draft__section">
             <h2 className="draft__sectionTitle">Фото и видео</h2>
             <div className="draft__media">
-              <img
-                className="draft__image"
-                src={imagePreview || DEFAULT_IMAGE}
-                alt="Фото компонента"
-              />
-              <video
-                className="draft__video"
-                src={videoPreview || DEFAULT_VIDEO}
-                muted
-                loop
-                autoPlay
-                playsInline
-              />
+              <figure className="draft__mediaItem">
+                <figcaption className="draft__label">Фото</figcaption>
+                <img
+                  className="draft__image"
+                  src={imagePreview || DEFAULT_IMAGE}
+                  alt="Фото компонента"
+                />
+              </figure>
+              <figure className="draft__mediaItem">
+                <figcaption className="draft__label">Видео</figcaption>
+                <video
+                  className="draft__video"
+                  src={videoPreview || DEFAULT_VIDEO}
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                />
+              </figure>
             </div>
             <Form.Group className="mb-2" controlId="draftImage">
               <Form.Label className="draft__label">Фото (PNG, JPEG, GIF, WEBP до 5 МБ)</Form.Label>
@@ -201,27 +196,33 @@ const PowerComponentDraftPage: FC = () => {
           <section className="draft__section">
             <h2 className="draft__sectionTitle">Фото и видео</h2>
             <div className="draft__media">
-              <img
-                className="draft__image"
-                src={toMediaUrl(draft.image_url) || DEFAULT_IMAGE}
-                alt={draft.title}
-                onError={setDefaultImageOnError}
-              />
-              <video
-                key={draft.id}
-                className="draft__video"
-                src={toMediaUrl(draft.video_url) || DEFAULT_VIDEO}
-                poster={toMediaUrl(draft.image_url) || DEFAULT_IMAGE}
-                muted
-                loop
-                autoPlay
-                playsInline
-                onError={(event) => {
-                  if (!event.currentTarget.src.endsWith(DEFAULT_VIDEO)) {
-                    event.currentTarget.src = DEFAULT_VIDEO;
-                  }
-                }}
-              />
+              <figure className="draft__mediaItem">
+                <figcaption className="draft__label">Фото</figcaption>
+                <img
+                  className="draft__image"
+                  src={toMediaUrl(draft.image_url) || DEFAULT_IMAGE}
+                  alt={draft.title}
+                  onError={setDefaultImageOnError}
+                />
+              </figure>
+              <figure className="draft__mediaItem">
+                <figcaption className="draft__label">Видео</figcaption>
+                <video
+                  key={draft.id}
+                  className="draft__video"
+                  src={toMediaUrl(draft.video_url) || DEFAULT_VIDEO}
+                  poster={toMediaUrl(draft.image_url) || DEFAULT_IMAGE}
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  onError={(event) => {
+                    if (!event.currentTarget.src.endsWith(DEFAULT_VIDEO)) {
+                      event.currentTarget.src = DEFAULT_VIDEO;
+                    }
+                  }}
+                />
+              </figure>
             </div>
             <p className="draft__title">{draft.title}</p>
           </section>
@@ -267,14 +268,6 @@ const PowerComponentDraftPage: FC = () => {
 
           <Button type="submit" variant="accent" className="draft__submit" disabled={loading}>
             Опубликовать
-          </Button>
-          <Button
-            variant="outline-danger"
-            className="draft__submit mt-2"
-            disabled={loading}
-            onClick={handleDeleteDraft}
-          >
-            Удалить черновик
           </Button>
         </Form>
       )}
