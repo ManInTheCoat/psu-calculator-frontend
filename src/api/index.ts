@@ -9,10 +9,15 @@ export const api = new Api({
   baseURL: "",
 });
 
+// Демо-версия на GitHub Pages (сборка в режиме pages): веб-сервиса там нет,
+// поэтому любой ответ на запрос /api считается недоступностью бэкенда и гость видит mock.
+export const IS_PAGES_DEMO = import.meta.env.MODE === "pages";
+
 // Бэкенд недоступен: ответа нет совсем, либо прокси Vite не достучался до бэкенда
 // и сам ответил 500 с пустым телом. Ошибка самого бэкенда (FastAPI) приходит с {"detail": ...}.
 export const isBackendUnavailable = (error: unknown): boolean => {
   if (!axios.isAxiosError(error)) return false;
+  if (IS_PAGES_DEMO) return true;
   const { response } = error;
   if (!response) return true;
   const hasDetail =

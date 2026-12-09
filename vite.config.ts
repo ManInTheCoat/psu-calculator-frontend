@@ -6,7 +6,10 @@ import react from '@vitejs/plugin-react'
 const BACKEND_URL = 'http://127.0.0.1:8000'
 const MINIO_URL = 'http://127.0.0.1:9000'
 
-export default defineConfig({
+// Режим pages (npm run build:pages) - сборка демо-версии для GitHub Pages:
+// приложение открывается по адресу https://maninthecoat.github.io/psu-calculator-frontend/
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/psu-calculator-frontend/' : '/',
   plugins: [react()],
   server: {
     host: '127.0.0.1',
@@ -25,4 +28,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

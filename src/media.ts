@@ -1,8 +1,9 @@
 import type { SyntheticEvent } from "react";
 
 // Фото и видео по умолчанию лежат в папке public самого проекта
-export const DEFAULT_IMAGE = "/default-component.png";
-export const DEFAULT_VIDEO = "/default-component.mp4";
+// (import.meta.env.BASE_URL - "/" локально и "/psu-calculator-frontend/" на GitHub Pages)
+export const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}default-component.png`;
+export const DEFAULT_VIDEO = `${import.meta.env.BASE_URL}default-component.mp4`;
 
 // Бакет MinIO. Бэкенд отдаёт полные ссылки вида
 // http://localhost:9000/power-components/power_component_8_image_1a2b3c4d.png,
